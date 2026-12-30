@@ -48,3 +48,25 @@ Customization
 -------------
 
 `¯\_(ツ)_/¯`
+
+Lua setup
+---------
+
+`require("gv").setup()` can select Git, yadm, or yadme from the current
+working directory before opening the log. It accepts an `executables` list and
+per-command `cwd` roots:
+
+```lua
+require("gv").setup({
+  executables = { "git", "yadm", "yadme" },
+  cwd = {
+    yadm = { ".script/", "dotfiles/", ".bin/", ".local/", ".config/" },
+    yadme = { ".config/me-yadm", ".dotwiki", ".local", ".claude-share", ".agents" },
+  },
+})
+```
+
+A `cwd/.git` directory selects Git. Otherwise the longest matching cwd root
+wins, so `.config/me-yadm` takes precedence over `.config`; equal-length
+matches keep the order of `executables`. Roots may be absolute, `~`-prefixed,
+or relative to `$HOME`. Without `setup()`, `:GV` keeps its original behavior.

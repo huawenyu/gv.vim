@@ -341,4 +341,8 @@ function! s:gv(bang, visual, line1, line2, args) abort
   endtry
 endfunction
 
+function! gv#run(bang, visual, line1, line2, args) abort
+  return s:gv(a:bang, a:visual, a:line1, a:line2, a:args)
+endfunction
+
 command! -bang -nargs=* -range=0 -complete=customlist,fugitive#CompleteObject GV call s:gv(<bang>0, <count>, <line1>, <line2>, <q-args>)
