@@ -66,7 +66,8 @@ require("gv").setup({
 })
 ```
 
-A `cwd/.git` directory selects Git. Otherwise the longest matching cwd root
+A `cwd/.git` directory selects Git. When the cwd is `$HOME` itself, the first
+available yadm/yadme candidate wins. Otherwise the longest matching cwd root
 wins, so `.config/me-yadm` takes precedence over `.config`; equal-length
 matches keep the order of `executables`. Roots may be absolute, `~`-prefixed,
 or relative to `$HOME`. Without `setup()`, `:GV` keeps its original behavior.

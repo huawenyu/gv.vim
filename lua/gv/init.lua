@@ -51,9 +51,13 @@ local function detect_cmd()
     end
   end
 
+  local home = normalize_root("~")
   local best_cmd, best_len = nil, -1
   for _, cmd in ipairs(cmds) do
     if (cmd == "yadm" or cmd == "yadme") and vim.fn.executable(cmd) == 1 then
+      if cwd == home then
+        return cmd
+      end
       for _, root in ipairs(cwd_roots(cmd)) do
         local len = match_len(cwd, root)
         if len > best_len then
